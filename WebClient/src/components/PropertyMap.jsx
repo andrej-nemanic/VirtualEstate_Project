@@ -4,7 +4,6 @@ import L from 'leaflet';
 import 'leaflet-draw';
 import 'leaflet-draw/dist/leaflet.draw.css';
 import { useEffect, useRef } from 'react';
-import { useTheme } from '../context/ThemeContext.jsx';
 import { hasSize } from '../constants.js';
 
 delete L.Icon.Default.prototype._getIconUrl;
@@ -146,18 +145,15 @@ function DrawControl({ onAreaSelected, onAreaCleared, hasArea }) {
 export default function PropertyMap({ properties, onAreaSelected, onAreaCleared, hasArea }) {
   const center = [46.5547, 15.6459];
   const drawable = typeof onAreaSelected === 'function';
-  const { theme } = useTheme();
-  const tileUrl = theme === 'dark'
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-  const tileAttr = theme === 'dark'
-    ? '&copy; OpenStreetMap &copy; CARTO'
-    : '&copy; OpenStreetMap';
 
   return (
     <div className="map-container">
       <MapContainer center={center} zoom={8} style={{ height: '100%', width: '100%' }}>
-        <TileLayer key={theme} attribution={tileAttr} url={tileUrl} />
+        {/* Ista podlaga za obe temi; v temni jo potemni --tile-filter v index.css. */}
+        <TileLayer
+          attribution="&copy; OpenStreetMap"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
         <FitBounds properties={properties} enabled={!hasArea} />
         {drawable && (
           <DrawControl
