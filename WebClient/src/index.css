@@ -72,6 +72,7 @@
   --shadow-xl: 0 24px 40px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.3);
 
   --navbar-bg: rgba(19, 28, 48, 0.85);
+  --tile-filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.6);
   --body-grad-1: rgba(99, 102, 241, 0.10);
   --body-grad-2: rgba(20, 184, 166, 0.08);
   --skeleton-grad: linear-gradient(90deg, #1a2336 0%, #28324a 50%, #1a2336 100%);
@@ -436,6 +437,7 @@ select {
 
 /* ============ Map ============ */
 .map-container {
+  isolation: isolate; /* gumbi zemljevida ostanejo pod navigacijo */
   height: 520px;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -964,6 +966,7 @@ th > .th-sort { padding: 0.75rem 0.875rem; }
 .expand-toggle.open .chev { transform: rotate(180deg); }
 
 /* ============ Dark map ============ */
+.leaflet-tile-pane { filter: var(--tile-filter); }
 [data-theme="dark"] .leaflet-container {
   background: #1a2336;
 }
