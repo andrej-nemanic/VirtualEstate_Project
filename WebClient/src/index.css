@@ -969,7 +969,8 @@ th > .th-sort { padding: 0.75rem 0.875rem; }
 }
 [data-theme="dark"] .leaflet-control-zoom a,
 [data-theme="dark"] .leaflet-bar a {
-  background: var(--surface) !important;
+  /* background-color (ne background), sicer izginejo ikone leaflet-draw */
+  background-color: var(--surface) !important;
   color: var(--text) !important;
   border-color: var(--border) !important;
 }

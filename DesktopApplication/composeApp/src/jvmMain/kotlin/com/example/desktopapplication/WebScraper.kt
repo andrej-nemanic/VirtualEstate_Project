@@ -35,16 +35,17 @@ object WebScraper {
     }
 
     fun scrapeNepremicnina(): Result<List<Property>> = runCatching {
+        parseNepremicnina(Ksoup.parseGetRequestBlocking(url = "https://nepremicnina.si/nepremicnine"))
+    }
+
+    internal fun parseNepremicnina(doc: Document): List<Property> {
         val results = mutableListOf<Property>()
-        val doc: Document = Ksoup.parseGetRequestBlocking(
-            url = "https://nepremicnina.si/nepremicnine"
-        )
         doc.select("div.pzl-item.list").forEach { item ->
             val imgAlt = item.selectFirst("img.pzl-gallery-item")?.attr("alt").orEmpty()
             val imgSrc = item.selectFirst("img.pzl-gallery-item")?.attr("src").orEmpty()
             val link = item.selectFirst("a.about")?.attr("href").orEmpty()
-            val h2 = item.selectFirst("div.about h2")?.text().orEmpty()
-            val h3 = item.selectFirst("div.about h3")?.text().orEmpty()
+            val h2 = item.selectFirst("a.about h2")?.text().orEmpty()
+            val h3 = item.selectFirst("a.about h3")?.text().orEmpty()
             val priceText = item.selectFirst("div.price")?.text().orEmpty()
             val descText = item.selectFirst("div.description > div")?.text().orEmpty()
             val badgeText = item.selectFirst("div.badge")?.text().orEmpty()
@@ -84,7 +85,7 @@ object WebScraper {
             }
         }
         if (results.isEmpty()) throw IllegalStateException("Iz nepremicnina.si ni bilo razčlenjenih nobenih oglasov (možno: spremenjena struktura strani).")
-        results
+        return results
     }
 
     fun scrape24Nep(): Result<List<Property>> = runCatching {
