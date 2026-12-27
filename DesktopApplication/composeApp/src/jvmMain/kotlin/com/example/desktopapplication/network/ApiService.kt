@@ -1,5 +1,7 @@
 package com.example.desktopapplication.network
 
+import com.example.desktopapplication.models.LoginRequestDto
+import com.example.desktopapplication.models.LoginResponseDto
 import com.example.desktopapplication.models.PropertyIngestDto
 import com.example.desktopapplication.models.PropertyResponseDto
 import com.example.desktopapplication.models.UserIngestDto
@@ -28,6 +30,9 @@ interface PropertyApiService {
 }
 
 interface UserApiService {
+
+    @POST("users/login")
+    suspend fun login(@Body credentials: LoginRequestDto): LoginResponseDto
 
     @GET("users/ingest")
     suspend fun list(): List<UserResponseDto>

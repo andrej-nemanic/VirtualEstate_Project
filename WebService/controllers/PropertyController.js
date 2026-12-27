@@ -24,6 +24,32 @@ function applyFields(target, body) {
     });
 }
 
+function normalizeText(value) {
+    return String(value ?? '').trim();
+}
+
+// Obrazca (splet in namizna) ob urejanju vedno pošljeta tudi obstoječe koordinate.
+// Če se je lokacija spremenila, koordinate pa ne, so te zastarele -> geokodiramo znova.
+async function applyUpdate(property, body) {
+    const locationChanged = ['region', 'city', 'neighborhood'].some(
+        f => body[f] !== undefined && normalizeText(body[f]) !== normalizeText(property[f])
+    );
+    const [oldLng, oldLat] = property.coordinates?.coordinates || [];
+    const hasCoords = typeof body.lng === 'number' && typeof body.lat === 'number';
+    const coordsChanged = hasCoords && (body.lng !== oldLng || body.lat !== oldLat);
+
+    applyFields(property, body);
+
+    if (coordsChanged) {
+        property.coordinates = { type: 'Point', coordinates: [body.lng, body.lat] };
+    } else if (locationChanged) {
+        const coords = await buildCoordinates({
+            region: property.region, city: property.city, neighborhood: property.neighborhood
+        });
+        property.coordinates = coords || undefined;
+    }
+}
+
 function pick(obj, keys) {
     const out = {};
     keys.forEach(k => { if (obj[k] !== undefined) out[k] = obj[k]; });
@@ -258,24 +284,7 @@ module.exports = {
             if (!property) return res.status(404).json({ message: 'Nepremičnina ne obstaja.' });
 
             const body = req.body || {};
-            const locationChanged = ['region', 'city', 'neighborhood'].some(
-                f => body[f] !== undefined && body[f] !== property[f]
-            );
-
-            applyFields(property, body);
-
-            if (typeof body.lng === 'number' && typeof body.lat === 'number') {
-                property.coordinates = { type: 'Point', coordinates: [body.lng, body.lat] };
-            } else if (locationChanged) {
-                const coords = await buildCoordinates({
-                    region: property.region, city: property.city, neighborhood: property.neighborhood
-                });
-                if (coords) {
-                    property.coordinates = coords;
-                } else {
-                    property.coordinates = undefined;
-                }
-            }
+            await applyUpdate(property, body);
 
             const saved = await property.save();
             if (req.io) req.io.emit('propertyUpdated', saved);
@@ -321,24 +330,7 @@ module.exports = {
             const property = await PropertyModel.findById(req.params.id);
             if (!property) return res.status(404).json({ message: 'Nepremičnina ne obstaja.' });
 
-            const locationChanged = ['region', 'city', 'neighborhood'].some(
-                f => body[f] !== undefined && body[f] !== property[f]
-            );
-
-            applyFields(property, body);
-
-            if (typeof body.lng === 'number' && typeof body.lat === 'number') {
-                property.coordinates = { type: 'Point', coordinates: [body.lng, body.lat] };
-            } else if (locationChanged) {
-                const coords = await buildCoordinates({
-                    region: property.region, city: property.city, neighborhood: property.neighborhood
-                });
-                if (coords) {
-                    property.coordinates = coords;
-                } else {
-                    property.coordinates = undefined;
-                }
-            }
+            await applyUpdate(property, body);
 
             const saved = await property.save();
             if (req.io) req.io.emit('propertyUpdated', saved);

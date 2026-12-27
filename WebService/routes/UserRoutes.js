@@ -20,10 +20,10 @@ router.post('/register', UserController.create);
 
 router.get('/me', authMiddleware, UserController.me);
 
-router.get('/ingest', UserController.list);
-router.post('/ingest', UserController.ingestCreate);
-router.put('/ingest/:id', validateObjectId('id'), UserController.ingestUpdate);
-router.delete('/ingest/:id', validateObjectId('id'), UserController.ingestRemove);
+router.get('/ingest', authMiddleware, adminMiddleware, UserController.list);
+router.post('/ingest', authMiddleware, adminMiddleware, UserController.ingestCreate);
+router.put('/ingest/:id', validateObjectId('id'), authMiddleware, adminMiddleware, UserController.ingestUpdate);
+router.delete('/ingest/:id', validateObjectId('id'), authMiddleware, adminMiddleware, UserController.ingestRemove);
 
 router.get('/', authMiddleware, adminMiddleware, UserController.list);
 router.get('/:id', validateObjectId('id'), authMiddleware, adminOrSelfMiddleware, UserController.show);

@@ -7,6 +7,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import com.example.desktopapplication.network.Session
 
 fun main() = application {
     val windowIcon = rememberVectorPainter(image = Icons.Default.Home)
@@ -16,6 +17,6 @@ fun main() = application {
         icon = windowIcon,
         state = rememberWindowState(placement = WindowPlacement.Maximized)
     ) {
-        AppNavigation()
+        if (Session.current == null) LoginScreen() else AppNavigation()
     }
 }

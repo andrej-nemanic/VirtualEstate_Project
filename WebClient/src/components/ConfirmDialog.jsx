@@ -14,11 +14,10 @@ export default function ConfirmDialog({
     if (!open) return;
     const handler = (e) => {
       if (e.key === 'Escape') onCancel?.();
-      if (e.key === 'Enter') onConfirm?.();
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [open, onConfirm, onCancel]);
+  }, [open, onCancel]);
 
   if (!open) return null;
 

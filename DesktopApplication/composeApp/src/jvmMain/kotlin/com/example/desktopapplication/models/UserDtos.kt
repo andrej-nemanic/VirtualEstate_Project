@@ -14,6 +14,16 @@ data class UserResponseDto(
     val isAdmin: Boolean? = null
 )
 
+data class LoginRequestDto(
+    val email: String,
+    val password: String
+)
+
+data class LoginResponseDto(
+    val token: String? = null,
+    val user: UserResponseDto? = null
+)
+
 object UserMapper {
 
     fun toIngest(user: User, password: String? = null): UserIngestDto = UserIngestDto(

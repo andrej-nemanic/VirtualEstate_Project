@@ -9,10 +9,10 @@ router.get('/search', PropertyController.searchByDistance);
 router.get('/stats', PropertyController.stats);
 router.get('/', PropertyController.list);
 
-router.post('/ingest', PropertyController.ingestCreate);
-router.put('/ingest/:id', validateObjectId('id'), PropertyController.ingestUpdate);
-router.delete('/ingest/:id', validateObjectId('id'), PropertyController.ingestRemove);
-router.post('/geocode-missing', PropertyController.geocodeMissing);
+router.post('/ingest', authMiddleware, adminMiddleware, PropertyController.ingestCreate);
+router.put('/ingest/:id', validateObjectId('id'), authMiddleware, adminMiddleware, PropertyController.ingestUpdate);
+router.delete('/ingest/:id', validateObjectId('id'), authMiddleware, adminMiddleware, PropertyController.ingestRemove);
+router.post('/geocode-missing', authMiddleware, adminMiddleware, PropertyController.geocodeMissing);
 
 router.get('/:id', validateObjectId('id'), PropertyController.show);
 router.post('/', authMiddleware, adminMiddleware, PropertyController.create);

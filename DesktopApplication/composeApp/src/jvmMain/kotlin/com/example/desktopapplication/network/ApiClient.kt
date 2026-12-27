@@ -15,6 +15,14 @@ object ApiClient {
         ?: "http://68.210.138.100:3000/api/"
 
     private val okHttp: OkHttpClient = OkHttpClient.Builder()
+        .addInterceptor { chain ->
+            val token = Session.current?.token
+            val request = if (token == null) chain.request()
+                else chain.request().newBuilder().header("Authorization", "Bearer $token").build()
+            val response = chain.proceed(request)
+            if (token != null && response.code == 401) Session.expire(token)
+            response
+        }
         .addInterceptor(HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BASIC
         })

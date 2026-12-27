@@ -5,6 +5,7 @@ import com.example.desktopapplication.models.PropertyMapper
 import com.example.desktopapplication.models.User
 import com.example.desktopapplication.models.UserMapper
 import com.example.desktopapplication.network.ApiClient
+import com.example.desktopapplication.network.Session
 import com.example.desktopapplication.network.extractApiErrorMessage
 
 import androidx.compose.foundation.background
@@ -21,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -41,6 +43,10 @@ val AVAILABLE_TABLES = listOf(
     TableInfo("users", "Uporabniki", Icons.Default.Person)
 )
 
+// Zajame tudi delne neuspehe, npr. "Shranjeno 3, napaka: ..." in "... 2 neuspešno".
+internal fun isErrorStatus(message: String): Boolean =
+    message.contains("napaka", ignoreCase = true) || message.contains("neuspešno", ignoreCase = true)
+
 @Composable
 fun AppNavigation() {
     var currentScreen by remember { mutableStateOf(Screen.ManageData) }
@@ -60,9 +66,10 @@ fun AppNavigation() {
 
     val scope = rememberCoroutineScope()
 
+    // Ne briše statusMessage: kliče se tudi takoj po shranjevanju, ko mora sporočilo ostati vidno.
     fun reload() {
         scope.refreshProperties(
-            onStart = { isLoading = true; statusMessage = null },
+            onStart = { isLoading = true },
             onResult = { data, err ->
                 database.clear()
                 database.addAll(data)
@@ -115,6 +122,20 @@ fun AppNavigation() {
                     }
                 )
             }
+            Spacer(modifier = Modifier.weight(1f))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    Session.current?.name.orEmpty(),
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                TextButton(onClick = { Session.logout() }) { Text("Odjava", color = Color.Cyan) }
+            }
         }
 
         Box(
@@ -145,7 +166,7 @@ fun AppNavigation() {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ActionButton(
                             text = if (isLoading) "Nalagam..." else "Osveži",
-                            onClick = { reload() },
+                            onClick = { statusMessage = null; reload() },
                             icon = Icons.Default.Refresh,
                             enabled = !isLoading
                         )
@@ -162,7 +183,7 @@ fun AppNavigation() {
                 if (statusMessage != null) {
                     Text(
                         statusMessage!!,
-                        color = if (statusMessage!!.startsWith("Napaka")) Color(0xFFC0392B) else Color(0xFF27AE60)
+                        color = if (isErrorStatus(statusMessage!!)) Color(0xFFC0392B) else Color(0xFF27AE60)
                     )
                 }
 
