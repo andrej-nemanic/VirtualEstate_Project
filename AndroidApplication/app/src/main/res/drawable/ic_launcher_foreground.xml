@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.58"
+        android:scaleY="0.58"
+        android:translateX="22.68"
+        android:translateY="22.68">
+        <!-- Modern house silhouette representing VirtualEstate -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,18L18,48h10v34h20V60h12v22h20V48h10L54,18z" />
+        <!-- Emerald accent dot representing live sensor/digital twin -->
+        <path
+            android:fillColor="#34D399"
+            android:pathData="M54,44m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    </group>
+</vector>

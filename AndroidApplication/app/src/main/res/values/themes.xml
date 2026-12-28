@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VirtualEstate" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ve_primary</item>
+        <item name="colorOnPrimary">@color/ve_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ve_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ve_on_primary_container</item>
+        <item name="colorSecondary">@color/ve_secondary</item>
+        <item name="colorOnSecondary">@color/ve_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/ve_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ve_on_secondary_container</item>
+        <item name="android:colorBackground">@color/ve_background</item>
+        <item name="colorSurface">@color/ve_surface</item>
+        <item name="colorSurfaceVariant">@color/ve_surface_variant</item>
+        <item name="colorOnSurface">@color/ve_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/ve_on_surface_variant</item>
+        <item name="colorOutline">@color/ve_outline</item>
+        <item name="colorError">@color/ve_error</item>
+        <item name="colorOnError">@color/ve_on_error</item>
+    </style>
+</resources>

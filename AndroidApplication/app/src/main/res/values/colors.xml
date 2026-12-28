@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ve_primary">#4F46E5</color>
+    <color name="ve_on_primary">#FFFFFF</color>
+    <color name="ve_primary_container">#EEF2FF</color>
+    <color name="ve_on_primary_container">#312E81</color>
+
+    <color name="ve_secondary">#059669</color>
+    <color name="ve_on_secondary">#FFFFFF</color>
+    <color name="ve_secondary_container">#D1FAE5</color>
+    <color name="ve_on_secondary_container">#065F46</color>
+
+    <color name="ve_background">#F6F7FB</color>
+    <color name="ve_surface">#FFFFFF</color>
+    <color name="ve_surface_variant">#F1F5F9</color>
+    <color name="ve_on_surface">#0F172A</color>
+    <color name="ve_on_surface_variant">#64748B</color>
+    <color name="ve_outline">#CBD5E1</color>
+
+    <color name="ve_error">#E11D48</color>
+    <color name="ve_on_error">#FFFFFF</color>
+</resources>
