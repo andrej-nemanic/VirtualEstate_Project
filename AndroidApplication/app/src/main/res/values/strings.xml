@@ -31,7 +31,7 @@
     <string name="events_message_hint">Opis dogodka</string>
     <string name="events_location_hint">Lokacija</string>
     <string name="events_publish_action">Objavi dogodek</string>
-    <string name="events_publish_placeholder">Dogodek za temo \"%1$s\" pripravljen — pošiljanje prek OkHttp sledi v SCRUM-111.</string>
+    <string name="events_publish_placeholder">Dogodek za temo \"%1$s\" pripravljen — objava na strežnik bo dodana v nalogi za dogodke.</string>
     <string name="error_required_field">Polje je obvezno</string>
     <string name="default_location_feri">Koroška cesta 46, Maribor</string>
 
@@ -43,28 +43,44 @@
     <string name="simulation_sample_title">Hrup v okolici nepremičnine</string>
     <string name="simulation_sample_range">Razpon: od 30,0 do 85,0 dB</string>
     <string name="simulation_sample_interval">Vsakih 10 minut</string>
-    <string name="simulation_enabled_placeholder">Simulacija vklopljena (pošiljanje na strežnik sledi v SCRUM-111).</string>
+    <string name="simulation_enabled_placeholder">Simulacija vklopljena (periodično pošiljanje sledi v nalogi za simulacijo).</string>
     <string name="simulation_disabled_placeholder">Simulacija izklopljena.</string>
 
     <!-- Settings screen -->
     <string name="settings_account_title">Uporabniški račun</string>
-    <string name="settings_account_logged_out">Trenutno niste prijavljeni. Prijava prek OkHttp bo dodana v nalogi SCRUM-111.</string>
+    <string name="settings_account_logged_out">Trenutno niste prijavljeni. Prijavite se za pošiljanje podatkov na strežnik VirtualEstate.</string>
+    <string name="settings_account_logged_in_format">Prijavljeni kot %1$s (%2$s)</string>
+    <string name="settings_account_role_format">Vloga: %1$s</string>
+    <string name="role_admin">Administrator</string>
+    <string name="role_user">Uporabnik</string>
     <string name="settings_open_login">Odpri prijavo</string>
+    <string name="settings_verify_session">Preveri sejo</string>
+    <string name="settings_logout">Odjava</string>
+    <string name="settings_logout_success">Uspešno ste se odjavili.</string>
+    <string name="settings_verify_success">Seja je veljavna (%1$s).</string>
     <string name="settings_server_title">Strežnik in protokol</string>
-    <string name="settings_server_url_default">http://10.0.2.2:3000</string>
+    <string name="settings_server_url_default">http://68.210.138.100:3000</string>
     <string name="settings_transport_note">Protokol prenosa: OkHttp (REST API) • MQTT neobvezno</string>
+    <string name="settings_check_health">Preveri povezavo</string>
+    <string name="settings_health_checking">Preverjam povezavo s strežnikom…</string>
+    <string name="settings_health_ok">Strežnik dosegljiv (status: %1$s, baza: %2$s)</string>
+    <string name="settings_health_error">Napaka povezave: %1$s</string>
     <string name="settings_version_format">Različica %1$s</string>
     <string name="settings_about_description">Digitalni dvojček nepremičninskega trga — Projekt PORA 2026/2027 (FERI).</string>
 
-    <!-- Login screen (placeholder for SCRUM-111) -->
+    <!-- Login screen (SCRUM-111) -->
     <string name="login_title">Prijava v VirtualEstate</string>
     <string name="login_subtitle">Vnesite podatke uporabniškega računa za povezavo s strežnikom WebService.</string>
     <string name="login_server_url_hint">Naslov strežnika</string>
+    <string name="login_preset_azure">Azure strežnik</string>
+    <string name="login_preset_emulator">Emulator (10.0.2.2)</string>
     <string name="login_email_hint">E-poštni naslov</string>
     <string name="login_password_hint">Geslo</string>
     <string name="login_submit">Prijava</string>
+    <string name="login_submitting">Prijavljam…</string>
     <string name="login_continue_without">Nadaljuj brez prijave</string>
+    <string name="login_error_server_url">Vnesite veljaven URL naslov (http:// ali https://)</string>
     <string name="login_error_email">Vnesite veljaven e-poštni naslov</string>
     <string name="login_error_password">Vnesite geslo</string>
-    <string name="login_placeholder_message">Vnos je veljaven. Povezava z OkHttp (/users/login) bo dodana v SCRUM-111.</string>
+    <string name="login_success_message">Prijavljeni kot %1$s</string>
 </resources>

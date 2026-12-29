@@ -5,8 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 import si.feri.virtualestate.R
+import si.feri.virtualestate.VirtualEstateApp
 import si.feri.virtualestate.databinding.FragmentSensorsBinding
 import si.feri.virtualestate.navigation.AppDestination
 import si.feri.virtualestate.navigation.AppNavigator
@@ -15,6 +20,8 @@ class SensorsFragment : Fragment() {
 
     private var _binding: FragmentSensorsBinding? = null
     private val binding get() = _binding!!
+
+    private val app by lazy { VirtualEstateApp.from(requireContext()) }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -33,7 +40,23 @@ class SensorsFragment : Fragment() {
         }
 
         binding.buttonOpenLogin.setOnClickListener {
-            (activity as? AppNavigator)?.openLogin()
+            if (app.sessionManager.isLoggedIn) {
+                (activity as? AppNavigator)?.navigateToTab(AppDestination.SETTINGS)
+            } else {
+                (activity as? AppNavigator)?.openLogin()
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                app.sessionManager.session.collect { session ->
+                    binding.buttonOpenLogin.text = if (session != null) {
+                        session.user.name.ifBlank { getString(R.string.nav_settings) }
+                    } else {
+                        getString(R.string.nav_login)
+                    }
+                }
+            }
         }
 
         binding.switchNoiseSensor.setOnCheckedChangeListener { _, isChecked ->

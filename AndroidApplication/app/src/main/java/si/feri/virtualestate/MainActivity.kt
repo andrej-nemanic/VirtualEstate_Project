@@ -9,6 +9,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 import si.feri.virtualestate.databinding.ActivityMainBinding
 import si.feri.virtualestate.navigation.AppDestination
 import si.feri.virtualestate.navigation.AppNavigator
@@ -36,6 +41,7 @@ class MainActivity : AppCompatActivity(), AppNavigator {
         setupTopAppBar()
         setupBottomNavigation()
         setupBackNavigation()
+        observeSessionState()
 
         if (savedInstanceState != null) {
             currentDestination = AppDestination.fromTag(
@@ -123,6 +129,31 @@ class MainActivity : AppCompatActivity(), AppNavigator {
                 navigateBack()
             }
         })
+    }
+
+    private fun observeSessionState() {
+        val sessionManager = VirtualEstateApp.from(this).sessionManager
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    sessionManager.session.collect { session ->
+                        val loginItem = binding.topAppBar.menu.findItem(R.id.action_login)
+                        loginItem?.title = session?.user?.name?.takeIf { it.isNotBlank() }
+                            ?: getString(R.string.nav_login)
+                    }
+                }
+                launch {
+                    sessionManager.sessionExpiredNotice.collect { notice ->
+                        if (!notice.isNullOrBlank() && currentDestination != AppDestination.LOGIN) {
+                            Snackbar.make(binding.root, notice, Snackbar.LENGTH_LONG)
+                                .setAction(R.string.nav_login) { openLogin() }
+                                .show()
+                            sessionManager.consumeSessionExpiredNotice()
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun showDestination(destination: AppDestination) {
